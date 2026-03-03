@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app2-frontend
+  namespace: app2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app2-frontend
+  template:
+    metadata:
+      labels:
+        app: app2-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: your-registry/app2-frontend:latest
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app2-frontend
+  namespace: app2
+spec:
+  selector:
+    app: app2-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+  type: LoadBalancer

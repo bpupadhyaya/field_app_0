@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app2-postgres
+  namespace: app2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app2-postgres
+  template:
+    metadata:
+      labels:
+        app: app2-postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: app2db
+            - name: POSTGRES_USER
+              value: app2user
+            - name: POSTGRES_PASSWORD
+              value: app2pass
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app2-postgres
+  namespace: app2
+spec:
+  selector:
+    app: app2-postgres
+  ports:
+    - port: 5432
+      targetPort: 5432

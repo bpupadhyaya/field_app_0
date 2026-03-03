@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app2-backend
+  namespace: app2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app2-backend
+  template:
+    metadata:
+      labels:
+        app: app2-backend
+    spec:
+      containers:
+        - name: backend
+          image: your-registry/app2-backend:latest
+          ports:
+            - containerPort: 8081
+          env:
+            - name: APP_PORT
+              value: "8081"
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://app2-postgres:5432/app2db
+            - name: SPRING_DATASOURCE_USERNAME
+              value: app2user
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: app2pass
+            - name: JWT_SECRET
+              value: change-this-secret-in-prod
+            - name: CORS_ALLOWED_ORIGINS
+              value: http://app2-frontend
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app2-backend
+  namespace: app2
+spec:
+  selector:
+    app: app2-backend
+  ports:
+    - port: 8081
+      targetPort: 8081
