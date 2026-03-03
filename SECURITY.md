@@ -8,8 +8,7 @@ Security updates are provided for the `main` branch.
 
 Please do not open public issues for security vulnerabilities.
 
-Report vulnerabilities by emailing:
-- `bhim.upadhyaya@proton.me`
+Instead, report privately via GitHub Security Advisories for this repository.
 
 Include:
 - A clear description of the issue
