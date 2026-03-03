@@ -24,7 +24,7 @@ export function LoginPage() {
 
   return (
     <div className="center-card">
-      <h1>Login</h1>
+      <h1>Field App 0 Login</h1>
       <form onSubmit={onSubmit} className="grid-form">
         <input value={username} onChange={e => setUsername(e.target.value)} placeholder="Username" />
         <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" />

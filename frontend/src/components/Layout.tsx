@@ -230,7 +230,7 @@ export function Layout() {
         <div className="header-top">
           <div className="brand">
             <div className="brand-dot" />
-            <h2>Bhim's App</h2>
+            <h2>Field App 0</h2>
           </div>
           <div className="header-actions">
             <span className="chip">Signed in: {auth.username}</span>
